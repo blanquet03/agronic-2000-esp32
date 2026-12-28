@@ -70,13 +70,13 @@ void gestionPulso () {
 
 void ordenarArranque () {
   if (enMarcha || pinPulso != -1) {
-    Serial.println("Arranque ignorado: motor en marcha u orden en curso");
+    Serial.println("Arranque ignorado: motor en marcha u orden en curso / Start ignored: engine running or order in progress");
     return;
   }
   iniciarPulso(PIN_ARRANQUE, T_PULSO_ARRANQUE);
   verificacion = ARRANQUE;
   tVerificacion = millis();
-  Serial.println("Orden de arranque");
+  Serial.println("Orden de arranque / Start order");
 }
 
 // El paro tiene prioridad y corta un pulso de arranque en curso:
@@ -85,7 +85,7 @@ void ordenarParo (Verificacion siguiente) {
   iniciarPulso(PIN_PARO, T_PULSO_PARO);
   verificacion = siguiente;
   tVerificacion = millis();
-  Serial.println("Orden de paro");
+  Serial.println("Orden de paro / Stop order");
 }
 
 void leerPresostato () {
@@ -102,7 +102,7 @@ void leerPresostato () {
   bool nuevo = lectura == LOW;
   if (nuevo != enMarcha) {
     enMarcha = nuevo;
-    Serial.println(enMarcha ? "Motor EN MARCHA" : "Motor PARADO");
+    Serial.println(enMarcha ? "Motor EN MARCHA / Engine RUNNING" : "Motor PARADO / Engine STOPPED");
   }
 }
 
@@ -117,7 +117,7 @@ void gestionVerificacion () {
 
   bool esArranque = verificacion == ARRANQUE;
   if (enMarcha == esArranque) {
-    Serial.println("Orden confirmada por el presostato");
+    Serial.println("Orden confirmada por el presostato / Order confirmed by the pressure switch");
     verificacion = NINGUNA;
     return;
   }
@@ -131,7 +131,7 @@ void gestionVerificacion () {
     ordenarParo(PARO_REPETIDO);
     return;
   }
-  Serial.println(esArranque ? "AVISO: el motor no arranca" : "AVISO: el motor no para");
+  Serial.println(esArranque ? "AVISO: el motor no arranca / WARNING: engine does not start" : "AVISO: el motor no para / WARNING: engine does not stop");
   verificacion = NINGUNA;
 }
 
@@ -154,7 +154,7 @@ void setup () {
   };
   esp_task_wdt_reconfigure(&watchdog);
   esp_task_wdt_add(NULL);
-  Serial.println("Listo: a = arrancar, p = parar, e = estado");
+  Serial.println("Listo: a = arrancar, p = parar, e = estado / Ready: a = start, p = stop, e = state");
 }
 
 void loop () {
@@ -171,7 +171,7 @@ void loop () {
       ordenarParo(PARO);
       break;
     case 'e':
-      Serial.println(enMarcha ? "Motor en marcha" : "Motor parado");
+      Serial.println(enMarcha ? "Motor en marcha / Engine running" : "Motor parado / Engine stopped");
       break;
   }
 }

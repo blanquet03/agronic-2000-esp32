@@ -70,8 +70,8 @@ PRESSURE SWITCH (in parallel, without breaking the loop)
 
 ## The program
 
-[`src/main.cpp`](src/main.cpp) is a minimal PlatformIO example with no network or external services (comments in
-Spanish). Use the serial port at 115200: `a` starts, `p` stops, `e` shows the state.
+[`src/main.cpp`](src/main.cpp) is a minimal PlatformIO example with no network or external services (comments
+in Spanish and English, serial messages in Spanish). Use the serial port at 115200: `a` starts, `p` stops, `e` shows the state.
 
 - Non-blocking pulses, never two at once; stop has priority.
 - Checks every order against the pressure switch. If the engine has not stopped in 60 s, it repeats the stop once.
